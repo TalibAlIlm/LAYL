@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a14">
+<meta name="description" content="The Islamic midnight, the thirds of the night, and the prayer of Dawud.">
+<title>Night · Times of the Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a14; --moon:#b7c6ea; --moon2:#dfe8ff; --silver:#8d9cc0;
+  --text:#dbe3f4; --muted:#7c8aab; --faint:#525d7c;
+  --line:rgba(165,185,230,.16); --line2:rgba(165,185,230,.4);
+  --dawn:#e3bd86; --dawn2:#f0d3a3; --sleep:#7185b8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);
+  font-family:'IBM Plex Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom));
+  background-image:radial-gradient(125% 70% at 50% -10%, rgba(120,140,200,.10), transparent 60%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 16%, rgba(223,232,255,.55), transparent),
+    radial-gradient(1px 1px at 78% 11%, rgba(223,232,255,.40), transparent),
+    radial-gradient(1px 1px at 33% 26%, rgba(223,232,255,.42), transparent),
+    radial-gradient(1.4px 1.4px at 64% 40%, rgba(223,232,255,.30), transparent),
+    radial-gradient(1px 1px at 89% 56%, rgba(223,232,255,.34), transparent),
+    radial-gradient(1.4px 1.4px at 19% 70%, rgba(223,232,255,.30), transparent),
+    radial-gradient(1px 1px at 52% 86%, rgba(223,232,255,.26), transparent),
+    radial-gradient(1px 1px at 7% 47%, rgba(223,232,255,.30), transparent),
+    radial-gradient(1px 1px at 94% 34%, rgba(223,232,255,.24), transparent)}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+
+header{text-align:center;padding:40px 0 4px}
+.moon{width:30px;height:30px;border-radius:50%;margin:0 auto 18px;
+  box-shadow:inset -9px -3px 0 0 var(--moon2), 0 0 22px rgba(183,198,234,.35);animation:moonIn 1s ease both}
+@keyframes moonIn{from{opacity:0;transform:scale(.6) rotate(-22deg)}to{opacity:1;transform:none}}
+.eyebrow{font-size:9px;letter-spacing:.42em;color:var(--silver);text-transform:uppercase;margin-bottom:12px}
+h1.title{font-family:'Cormorant Garamond',serif;font-weight:600;margin:0;
+  font-size:clamp(38px,13vw,58px);letter-spacing:.24em;color:var(--moon2);
+  text-transform:uppercase;text-shadow:0 0 30px rgba(183,198,234,.28);padding-left:.24em}
+
+.fmt{display:flex;justify-content:center;gap:14px;margin:26px 0 2px}
+.fmt button{appearance:none;border:none;background:transparent;cursor:pointer;
+  font-family:inherit;color:var(--faint);font-size:10px;letter-spacing:.16em;padding:4px 2px;transition:color .2s;position:relative}
+.fmt button.on{color:var(--moon2)}
+.fmt button.on::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--moon2);box-shadow:0 0 6px var(--moon2)}
+.fmt .div{color:var(--line);align-self:center}
+
+.tabs{display:flex;justify-content:center;gap:32px;margin:28px 0 20px}
+.tab{appearance:none;border:none;background:transparent;cursor:pointer;font-family:inherit;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  padding:6px 2px;position:relative;transition:color .25s}
+.tab::after{content:"";position:absolute;left:50%;right:50%;bottom:-2px;height:1px;background:var(--moon2);transition:left .28s,right .28s,opacity .28s;opacity:0}
+.tab.on{color:var(--moon2)}
+.tab.on::after{left:0;right:0;opacity:1;box-shadow:0 0 7px rgba(223,232,255,.6)}
+.hon{font-family:'Noto Naskh Arabic','Geeza Pro','Segoe UI',serif;color:#fff;
+  font-size:1.25em;letter-spacing:0;text-transform:none;vertical-align:-1px}
+
+.panel.hidden{display:none}
+
+.ref-wrap{text-align:center;margin:2px 0 28px}
+.ref{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--silver);
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:4px;
+  border-bottom:1px solid var(--line);transition:color .25s,border-color .25s}
+.ref .star{color:var(--dawn);font-size:9px}
+.ref .arr{transition:transform .25s}
+.ref:hover,.ref:focus-visible{color:var(--moon2);border-color:var(--line2);outline:none}
+.ref:hover .arr{transform:translate(2px,-2px)}
+
+.inputs{display:flex;gap:30px;justify-content:center;margin-bottom:8px}
+.field{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.field label{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--silver)}
+.field input{appearance:none;-webkit-appearance:none;width:100%;background:transparent;border:none;
+  border-bottom:1px solid var(--line);border-radius:0;padding:6px 0 8px;color:var(--text);
+  font-family:inherit;font-size:21px;letter-spacing:.04em;text-align:center;transition:border-color .25s}
+.field input:focus{outline:none;border-bottom-color:var(--moon2);box-shadow:0 1px 0 var(--moon2)}
+.field input::-webkit-calendar-picker-indicator{filter:invert(.78) sepia(.2) saturate(3) hue-rotate(190deg);opacity:.55;cursor:pointer}
+
+/* ── Horizontal night line ── */
+.timeline{position:relative;height:172px;margin:44px 0 30px}
+.tl-line{position:absolute;left:0;right:0;top:50%;margin-top:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#1a2238,#0f1525 42%,#1c2545 78%,#2c3c62);
+  transform-origin:left center;will-change:transform}
+.tl-seg{position:absolute;top:50%;margin-top:-2px;height:4px;border-radius:4px;z-index:1}
+.tl-seg.cool{background:linear-gradient(90deg,rgba(183,198,234,.55),rgba(183,198,234,.2))}
+.tl-seg.gold{background:linear-gradient(90deg,var(--dawn),var(--dawn2));box-shadow:0 0 16px rgba(240,211,163,.5)}
+.tl-seg.sleep{background:repeating-linear-gradient(90deg,rgba(113,133,184,.6) 0 4px,transparent 4px 9px)}
+.tl-frac{position:absolute;bottom:50%;margin-bottom:4px;transform:translateX(-50%);
+  font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:rgba(240,211,163,.6);z-index:2;pointer-events:none}
+.node{position:absolute;top:0;bottom:0;width:0;z-index:3}
+.node .dot{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:11px;height:11px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--moon);box-shadow:0 0 12px rgba(183,198,234,.55)}
+.node.gold .dot{border-color:var(--dawn);box-shadow:0 0 15px rgba(240,211,163,.75)}
+.node.big .dot{width:16px;height:16px}
+.node .bar{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:2px;height:30px;border-radius:2px;
+  background:linear-gradient(180deg,var(--moon2),var(--moon));box-shadow:0 0 12px rgba(223,232,255,.7)}
+.node.bar .stem{display:none}
+.node .stem{position:absolute;left:0;width:1px;background:var(--line);transform:translateX(-50%)}
+.node.up .stem{bottom:50%;height:14px}
+.node.down .stem{top:50%;height:14px}
+.node .blk{position:absolute;left:0;display:flex;flex-direction:column;align-items:center;white-space:nowrap;gap:2px;transform:translateX(-50%)}
+.node.up .blk{bottom:50%;margin-bottom:16px;flex-direction:column-reverse}
+.node.down .blk{top:50%;margin-top:16px}
+.node.edge-l .blk{transform:translateX(0);align-items:flex-start}
+.node.edge-r .blk{transform:translateX(-100%);align-items:flex-end}
+.node .tm{font-size:18px;color:var(--text);font-weight:500;letter-spacing:.03em}
+.node .nm{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--moon2)}
+.node .sb{font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.node.gold .nm{color:var(--dawn2)}
+.node.dim .nm{color:var(--silver)}
+
+.foot{text-align:center;margin-top:6px}
+.sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--silver);opacity:.78}
+
+@keyframes fadeRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes drawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 11px rgba(223,232,255,.5)}50%{box-shadow:0 0 19px rgba(223,232,255,.95)}}
+.panel.in .ref-wrap{animation:fadeRise .5s .02s both}
+.panel.in .inputs{animation:fadeRise .5s .08s both}
+.timeline.go .tl-line{animation:drawX .85s .02s cubic-bezier(.22,1,.36,1) both}
+.timeline.go .tl-seg{animation:fadeIn .55s .5s both}
+.timeline.go .tl-frac{animation:fadeIn .55s .62s both}
+.timeline.go .node{animation:fadeRise .5s both}
+.panel.in .node.big .dot{animation:pulse 3.6s ease-in-out infinite}
+.panel.in .node.bar .bar{animation:pulse 3.6s ease-in-out infinite}
+
+@media(max-width:430px){.wrap{padding:0 16px}.inputs{gap:18px}.field input{font-size:19px}
+  .node .tm{font-size:16px}.tabs{gap:20px}.timeline{height:164px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="eyebrow">Talib al-ʿIlm</div>
+    <h1 class="title">Night</h1>
+  </header>
+
+  <div class="fmt" role="group" aria-label="Time format">
+    <button id="f24" class="on" onclick="setFmt(false)">24H</button>
+    <span class="div" aria-hidden="true">/</span>
+    <button id="f12" onclick="setFmt(true)">12H</button>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tab-btn-night" role="tab" onclick="showTab('night')">Night Times</button>
+    <button class="tab" id="tab-btn-dawud" role="tab" onclick="showTab('dawud')">Prayer of Dawud <span class="hon" dir="rtl">&#xFDFA;</span></button>
+  </div>
+
+  <!-- ───────── TAB 1 ───────── -->
+  <section id="tab-night" class="panel in" role="tabpanel">
+    <div class="ref-wrap">
+      <a class="ref" href="https://hadeethenc.com/en/browse/hadith/10412" target="_blank" rel="noopener">
+        <span class="star">&#x2726;</span> the hadith on the last third <span class="arr">&#x2197;</span></a>
+    </div>
+    <div class="inputs">
+      <div class="field"><label>Maghrib</label><input type="time" id="n-maghrib" value="20:30"></div>
+      <div class="field"><label>Fajr</label><input type="time" id="n-fajr" value="05:00"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-seg gold" style="left:66.66%;width:33.34%"></div>
+      <div class="node down edge-l dim" style="left:0%;animation-delay:.30s">
+        <span class="stem"></span><span class="dot"></span>
+        <span class="blk"><span class="tm" id="tmag">--:--</span><span class="nm">Maghrib</span><span class="sb">sunset</span></span></div>
+      <div class="node down bar" style="left:50%;animation-delay:.42s">
+        <span class="bar"></span>
+        <span class="blk"><span class="tm" id="tmid">--:--</span><span class="nm">Islamic midnight</span><span class="sb">Isha ends</span></span></div>
+      <div class="node up gold" style="left:66.66%;animation-delay:.60s">
+        <span class="stem"></span><span class="dot"></span>
+        <span class="blk"><span class="tm" id="tlast">--:--</span><span class="nm">Last third</span><span class="sb">until Fajr</span></span></div>
+      <div class="node down edge-r dim" style="left:100%;animation-delay:.70s">
+        <span class="stem"></span><span class="dot"></span>
+        <span class="blk"><span class="tm" id="tfaj">--:--</span><span class="nm">Fajr</span><span class="sb">dawn</span></span></div>
+    </div>
+  </section>
+
+  <!-- ───────── TAB 2 ───────── -->
+  <section id="tab-dawud" class="panel hidden" role="tabpanel">
+    <div class="ref-wrap">
+      <a class="ref" href="https://sunnah.com/bukhari:3420" target="_blank" rel="noopener">
+        <span class="star">&#x2726;</span> the prayer of Dawud <span class="hon" dir="rtl">&#xFDFA;</span> <span class="arr">&#x2197;</span></a>
+    </div>
+    <div class="inputs">
+      <div class="field"><label>Isha</label><input type="time" id="d-isha" value="21:30"></div>
+      <div class="field"><label>Fajr</label><input type="time" id="d-fajr" value="05:00"></div>
+    </div>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-seg sleep" style="left:0;width:50%"></div>
+      <div class="tl-seg gold" style="left:50%;width:33.33%"></div>
+      <div class="tl-seg sleep" style="left:83.33%;width:16.67%"></div>
+      <div class="tl-frac" style="left:25%">&frac12;</div>
+      <div class="tl-frac" style="left:66.66%">&frac13;</div>
+      <div class="tl-frac" style="left:91.66%">&frac16;</div>
+      <div class="node up edge-l dim" style="left:0%;animation-delay:.30s">
+        <span class="stem"></span><span class="dot"></span>
+        <span class="blk"><span class="tm" id="tisha">--:--</span><span class="nm">Isha</span><span class="sb">night begins</span></span></div>
+      <div class="node down gold big" style="left:50%;animation-delay:.42s">
+        <span class="stem"></span><span class="dot"></span>
+        <span class="blk"><span class="tm" id="twake">--:--</span><span class="nm">Time to Pray</span></span></div>
+      <div class="node up" style="left:83.33%;animation-delay:.54s">
+        <span class="stem"></span><span class="dot"></span>
+        <span class="blk"><span class="tm" id="trest">--:--</span><span class="nm">Sleep</span><span class="sb">until Fajr</span></span></div>
+      <div class="node down edge-r dim" style="left:100%;animation-delay:.66s">
+        <span class="stem"></span><span class="dot"></span>
+        <span class="blk"><span class="tm" id="tfaj2">--:--</span><span class="nm">Fajr</span><span class="sb">dawn</span></span></div>
+    </div>
+  </section>
+
+  <footer class="foot"><span class="sig">And Allah knows best.</span></footer>
+</div>
+
+<script>
+"use strict";
+(function(){
+  var use12=false;
+  var $=function(id){return document.getElementById(id);};
+  function setTxt(id,x){var el=$(id);if(el)el.textContent=x;}
+  function toMin(t){if(!t)return null;var p=t.split(":");var h=+p[0],m=+p[1];if(isNaN(h)||isNaN(m))return null;return h*60+m;}
+  function nightLen(s,e){var n=e-s;if(n<=0)n+=1440;return n;}
+  function fmt(min){min=((Math.round(min)%1440)+1440)%1440;var h=(min/60)|0,m=min%60;var mm=(m<10?"0":"")+m;
+    if(use12){var ap=h<12?"AM":"PM";var hh=h%12;if(!hh)hh=12;return hh+":"+mm+" "+ap;}
+    return (h<10?"0":"")+h+":"+mm;}
+
+  function updateNight(){
+    var mag=toMin($("n-maghrib").value),faj=toMin($("n-fajr").value);
+    if(mag===null||faj===null){["tmag","tmid","tlast","tfaj"].forEach(function(i){setTxt(i,"--:--");});return;}
+    var N=nightLen(mag,faj);
+    setTxt("tmag",fmt(mag));setTxt("tmid",fmt(mag+N/2));setTxt("tlast",fmt(mag+N*2/3));setTxt("tfaj",fmt(faj));
+  }
+  function updateDawud(){
+    var isha=toMin($("d-isha").value),faj=toMin($("d-fajr").value);
+    if(isha===null||faj===null){["tisha","twake","trest","tfaj2"].forEach(function(i){setTxt(i,"--:--");});return;}
+    var M=nightLen(isha,faj);
+    setTxt("tisha",fmt(isha));setTxt("twake",fmt(isha+M/2));setTxt("trest",fmt(isha+M*5/6));setTxt("tfaj2",fmt(faj));
+  }
+  function updateAll(){updateNight();updateDawud();}
+
+  window.setFmt=function(x){use12=x;$("f12").classList.toggle("on",x);$("f24").classList.toggle("on",!x);updateAll();};
+  var activeTab="night";
+  function sweep(){
+    var p=$(activeTab==="night"?"tab-night":"tab-dawud");
+    var tl=p.querySelector(".timeline");
+    if(!tl)return;
+    tl.classList.remove("go");void tl.offsetWidth;tl.classList.add("go");
+  }
+  window.showTab=function(name){
+    activeTab=name;
+    var n=name==="night";
+    $("tab-night").classList.toggle("hidden",!n);
+    $("tab-dawud").classList.toggle("hidden",n);
+    $("tab-btn-night").classList.toggle("on",n);
+    $("tab-btn-dawud").classList.toggle("on",!n);
+    var p=$(n?"tab-night":"tab-dawud");
+    p.classList.remove("in");void p.offsetWidth;p.classList.add("in");
+    sweep();
+  };
+  var sweepTimer=null;
+  function onInput(){updateAll();clearTimeout(sweepTimer);sweepTimer=setTimeout(sweep,140);}
+  ["n-maghrib","n-fajr","d-isha","d-fajr"].forEach(function(id){$(id).addEventListener("input",onInput);});
+  updateAll();
+  sweep();
+})();
+</script>
+</body>
+</html>
