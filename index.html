@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1126">
-<meta name="description" content="The Islamic midnight, the thirds of the night, and the prayer of Dawud.">
+<meta name="description" content="The Islamic midnight, the thirds of the night, and the prayer of Dāwūd.">
 <title>Layl</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -175,8 +175,8 @@ h1{display:flex;margin-top:12px}
 const $=id=>document.getElementById(id),calm=matchMedia("(prefers-reduced-motion:reduce)");
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}},put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const LANG={
- en:{tabNight:"Night Times",tabDawud:"Prayer of Dawud",refNight:"the hadith on the last third",refDawud:"the prayer of Dawud",sunset:"sunset",midnight:"Islamic midnight",ishaEnds:"Isha ends",lastThird:"Last third",untilFajr:"until Fajr",dawn:"dawn",nightBegins:"night begins",timeToPray:"Time to Pray",sleep:"Sleep",sig:"And Allah knows best.",url:"https://hadeethenc.com/en/browse/hadith/10412"},
- de:{tabNight:"Zeiten der Nacht",tabDawud:"Das Gebet Dawuds",refNight:"der Hadith über das letzte Drittel",refDawud:"das Gebet Dawuds",sunset:"Sonnenuntergang",midnight:"Islamische Mitternacht",ishaEnds:"Isha endet",lastThird:"Letztes Drittel",untilFajr:"bis Fajr",dawn:"Morgendämmerung",nightBegins:"Nacht beginnt",timeToPray:"Zeit zu beten",sleep:"Schlaf",sig:"Und Allah weiß es am besten.",url:"https://hadeethenc.com/de/browse/hadith/10412"}
+ en:{tabNight:"Night Times",tabDawud:"Prayer of Dāwūd",refNight:"the ḥadīth on the last third",refDawud:"the prayer of Dāwūd",sunset:"sunset",midnight:"Islamic midnight",ishaEnds:"Isha ends",lastThird:"Last third",untilFajr:"until Fajr",dawn:"dawn",nightBegins:"night begins",timeToPray:"Time to Pray",sleep:"Sleep",sig:"And Allah knows best.",url:"https://hadeethenc.com/en/browse/hadith/10412"},
+ de:{tabNight:"Zeiten der Nacht",tabDawud:"Das Gebet Dāwūds",refNight:"der Ḥadīth über das letzte Drittel",refDawud:"das Gebet Dāwūds",sunset:"Sonnenuntergang",midnight:"Islamische Mitternacht",ishaEnds:"Isha endet",lastThird:"Letztes Drittel",untilFajr:"bis Fajr",dawn:"Morgendämmerung",nightBegins:"Nacht beginnt",timeToPray:"Zeit zu beten",sleep:"Schlaf",sig:"Und Allah weiß es am besten.",url:"https://hadeethenc.com/de/browse/hadith/10412"}
 };
 let lang=get("layl_lang","");if(!LANG[lang]){const n=(navigator.language||"en").slice(0,2);lang=LANG[n]?n:"en";}
 function words(){const t=LANG[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);$("refNight").href=t.url;$("langBtn").textContent=lang==="en"?"DE":"EN";}
