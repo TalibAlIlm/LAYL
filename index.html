@@ -273,7 +273,8 @@ draw("arcN",[[2/3,1,"gold"]],[[0],[.5],[2/3,1],[1]],2/3);
 draw("arcD",[[0,.5,"dim"],[.5,5/6,"gold"],[5/6,1,"dim"]],[[0],[.5,1],[5/6],[1]],.5);
 [["½",.25],["⅓",2/3],["⅙",.93]].forEach(([c,t])=>{const [x,y]=at(t),dx=x-X,dy=(y-Y)*RX/RY,n=Math.hypot(dx,dy)||1,e=document.createElement("span");e.className="frac";e.textContent=c;e.style.left=(x+dx/n*18)/W*100+"%";e.style.top=`calc(${(y+dy/n*20)/H*100}% - 16px)`;$("arcD").append(e);});
 
-let tab=get("layl_tab","night")==="dawud"?"dawud":"night";
+const jump=()=>{const h=location.hash,t=h==="#night"?"night":h==="#dawud"?"dawud":"";if(t)try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}return t;};
+let tab=jump()||(get("layl_tab","night")==="dawud"?"dawud":"night");addEventListener("hashchange",()=>{const t=jump();if(t&&t!==tab)show(t);});
 function sweep(){
   const a=$(tab==="night"?"arcN":"arcD");["arcN","arcD"].forEach(i=>$(i).classList.remove("go"));void a.offsetWidth;a.classList.add("go");
   if(!calm.matches)a.querySelector(".luna").animate(a.luna,{duration:tab==="night"?1150:900,easing:"cubic-bezier(.4,0,.3,1)"});
