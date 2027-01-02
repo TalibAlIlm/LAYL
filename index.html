@@ -233,9 +233,9 @@ const LANG={
  en:{tabNight:"Night Times",tabDawud:"Prayer of Dāwūd",refNight:"the ḥadīth on the last third",refDawud:"the prayer of Dāwūd",sunset:"sunset",midnight:"Islamic midnight",ishaEnds:"Isha ends",lastThird:"Last third",untilFajr:"until Fajr",dawn:"dawn",nightBegins:"night begins",timeToPray:"Time to Pray",sleep:"Sleep",sig:"And Allah knows best.",url:"https://hadeethenc.com/en/browse/hadith/10412"},
  de:{tabNight:"Zeiten der Nacht",tabDawud:"Das Gebet Dāwūds",refNight:"der Ḥadīth über das letzte Drittel",refDawud:"das Gebet Dāwūds",sunset:"Sonnenuntergang",midnight:"Islamische Mitternacht",ishaEnds:"Isha endet",lastThird:"Letztes Drittel",untilFajr:"bis Fajr",dawn:"Morgendämmerung",nightBegins:"Nacht beginnt",timeToPray:"Zeit zu beten",sleep:"Schlaf",sig:"Und Allah weiß es am besten.",url:"https://hadeethenc.com/de/browse/hadith/10412"}
 };
-let lang=get("layl_lang","");if(!LANG[lang]){const n=(navigator.language||"en").slice(0,2);lang=LANG[n]?n:"en";}
+let lang=get("layl_lang","");if(!LANG[lang]){const n=(get("talib_lang","")||navigator.language||"en").slice(0,2);lang=LANG[n]?n:"en";}
 function words(){const t=LANG[lang];document.documentElement.lang=lang;$("instBtn").title=INSTALL.words(lang).b;$("instBtn").setAttribute("aria-label",$("instBtn").title);$("langBtn").setAttribute("aria-label",(lang==="en"?"DE":"EN")+", Language / Sprache");document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);$("refNight").href=t.url;$("langBtn").textContent=lang==="en"?"DE":"EN";}
-$("langBtn").onclick=()=>{lang=lang==="en"?"de":"en";put("layl_lang",lang);words();};
+$("langBtn").onclick=()=>{lang=lang==="en"?"de":"en";put("layl_lang",lang);put("talib_lang",lang);words();};
 
 /* ── Times ── */
 const toMin=t=>{const p=/^(\d+):(\d+)/.exec(t||"");return p?+p[1]*60+ +p[2]:null;};
